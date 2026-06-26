@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #0A0A0A;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111111;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A2A;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C9A84C44;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-[#161616] border border-[#2A2A2A] rounded-xl;
+  }
+  .card-critical {
+    @apply card border-l-4 border-l-red-600;
+  }
+  .card-warning {
+    @apply card border-l-4 border-l-amber-500;
+  }
+  .card-info {
+    @apply card border-l-4 border-l-[#C9A84C];
+  }
+  .btn-gold {
+    @apply bg-[#C9A84C] text-black font-semibold text-sm px-4 py-2 rounded-lg hover:bg-[#E8C96A] transition-all duration-200 active:scale-95;
+  }
+  .btn-ghost {
+    @apply border border-[#2A2A2A] text-gray-400 font-medium text-sm px-4 py-2 rounded-lg hover:border-[#C9A84C] hover:text-[#C9A84C] transition-all duration-200;
+  }
+  .badge-critical {
+    @apply inline-flex items-center gap-1 bg-red-600/20 text-red-400 border border-red-600/40 text-xs font-bold px-2 py-0.5 rounded-md tracking-wider;
+  }
+  .badge-warning {
+    @apply inline-flex items-center gap-1 bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-bold px-2 py-0.5 rounded-md tracking-wider;
+  }
+  .badge-info {
+    @apply inline-flex items-center gap-1 bg-[#C9A84C]/15 text-[#C9A84C] border border-[#C9A84C]/30 text-xs font-bold px-2 py-0.5 rounded-md tracking-wider;
+  }
+  .stat-card {
+    @apply card p-4 flex flex-col gap-1 hover:border-[#C9A84C]/40 transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: #C9A84C;
+  }
+  .border-gold {
+    border-color: #C9A84C;
+  }
+  .animate-pulse-red {
+    animation: pulse-red 2s ease-in-out infinite;
+  }
+  .animate-glow-gold {
+    animation: glow-gold 3s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow-gold {
+  0%, 100% { box-shadow: 0 0 8px rgba(201, 168, 76, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.4); }
+}
+
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.animate-blink {
+  animation: blink-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.ring-gauge {
+  transform: rotate(-90deg);
+}
